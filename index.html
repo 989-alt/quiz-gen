@@ -260,7 +260,9 @@
                 return null;
             }
 
-            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`;
+            // [Updated] 모델 이름을 명시적으로 지정하여 "Not Found" 오류 방지
+            const modelName = "gemini-1.5-flash-002";
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${apiKey}`;
             
             const payload = {
                 contents: [{
